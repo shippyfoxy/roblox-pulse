@@ -1,0 +1,311 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-bricolage), var(--font-geist-sans), sans-serif;
+  --color-text-2: var(--text-2);
+  --color-surface-2: var(--surface-2);
+  --color-grid: var(--grid);
+  --color-rise: var(--rise);
+  --color-fall: var(--fall);
+  --color-gold: var(--gold);
+  --color-link: var(--link);
+  --color-rule: var(--rule);
+  --color-mark: var(--mark);
+  --color-guide: var(--guide);
+  --color-text-soft: var(--text-soft);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Light theme. Same hues as dark, stepped darker so text and marks keep
+     at least 4.5:1 (text) or 3:1 (marks) on white. */
+  --background: #f6f7f9;
+  --foreground: #12151a;
+  --card: #ffffff;
+  --card-foreground: #12151a;
+  --popover: #ffffff;
+  --popover-foreground: #12151a;
+  --primary: #2f6bd1;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f5;
+  --secondary-foreground: #12151a;
+  --muted: #eef1f5;
+  --muted-foreground: #5b6472;
+  --accent: #eef1f5;
+  --accent-foreground: #12151a;
+  --destructive: #c23b3b;
+  --border: #dfe3e9;
+  --input: #c9cfd8;
+  --ring: #2f6bd1;
+  --chart-1: #2f6bd1;
+  --chart-2: #a76c00;
+  --chart-3: #13805b;
+  --chart-4: #6a5fd0;
+  --chart-5: #b64071;
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #12151a;
+  --sidebar-primary: #2f6bd1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef1f5;
+  --sidebar-accent-foreground: #12151a;
+  --sidebar-border: #dfe3e9;
+  --sidebar-ring: #2f6bd1;
+  --text-2: #3d4552;
+  --text-soft: #2a313b;
+  --surface-2: #f1f3f6;
+  --grid: #e6e9ee;
+  --rule: #eceff3;
+  --mark: #8f98a6;
+  --guide: #b4bcc8;
+  --rise: #2f6bd1;
+  --fall: #b35514;
+  --gold: #9a6b00;
+  --link: #1f5fc4;
+}
+
+.dark {
+  /* Roblox Pulse V2 palette. Chart colours (rise, fall, genre accents) were
+     checked for colour-blind separation on the card surface. */
+  --background: #0b0d10;
+  --foreground: #e7eaf0;
+  --card: #111418;
+  --card-foreground: #e7eaf0;
+  --popover: #111418;
+  --popover-foreground: #e7eaf0;
+  --primary: #4a8be8;
+  --primary-foreground: #0b0d10;
+  --secondary: #1a1f27;
+  --secondary-foreground: #e7eaf0;
+  --muted: #1a1f27;
+  --muted-foreground: #8c95a3;
+  --accent: #1a1f27;
+  --accent-foreground: #e7eaf0;
+  --destructive: #e66767;
+  --border: #232833;
+  --input: #2e3542;
+  --ring: #4a8be8;
+  --chart-1: #4a8be8;
+  --chart-2: #c98500;
+  --chart-3: #199e70;
+  --chart-4: #9085e9;
+  --chart-5: #d55181;
+  --sidebar: #111418;
+  --sidebar-foreground: #e7eaf0;
+  --sidebar-primary: #4a8be8;
+  --sidebar-primary-foreground: #0b0d10;
+  --sidebar-accent: #1a1f27;
+  --sidebar-accent-foreground: #e7eaf0;
+  --sidebar-border: #232833;
+  --sidebar-ring: #4a8be8;
+  --text-2: #b4bcc8;
+  --surface-2: #161b22;
+  --grid: #1f242d;
+  --rise: #4a8be8;
+  --fall: #d9732c;
+  --gold: #e5b13a;
+  --link: #9cc2ff;
+  --text-soft: #d4d9e1;
+  --rule: #1b2028;
+  --mark: #5c6573;
+  --guide: #3a4250;
+}
+
+@layer components {
+  /* Secondary actions (Clear, Download, Show more): solid border and full
+     contrast text, so they read as buttons rather than faint links. */
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border border-input bg-card px-4 text-sm font-medium text-foreground transition-colors hover:border-ring hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+  }
+}
+
+@layer components {
+  /* An on/off switch in the style of iOS, for checkboxes. */
+  .switch {
+    appearance: none;
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 22px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--muted-foreground) 38%, transparent);
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+    transition: transform 0.18s ease;
+  }
+  .switch:checked {
+    background: var(--rise);
+  }
+  .switch:checked::after {
+    transform: translateX(14px);
+  }
+  .radio {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--input);
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+  .radio:checked {
+    border-color: var(--rise);
+  }
+  .radio:checked::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rise);
+  }
+  .switch:focus-visible,
+  .radio:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Dropdowns drawn the same on every system, with a slim chevron. */
+  .select {
+    @apply h-10 rounded-[10px] border border-input bg-background pl-3 pr-9 text-sm text-foreground transition-colors hover:border-ring;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%238c95a3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* A wide table keeps the game or row name in view while the rest scrolls;
+     any columns before it slide underneath. The name's header carries
+     data-pin. */
+  .pin thead th[data-pin],
+  .pin tbody th[scope="row"] {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--card);
+    box-shadow: inset -1px 0 0 var(--rule);
+  }
+  .pin tbody tr:hover th[scope="row"] {
+    background: var(--surface-2);
+  }
+  /* On a phone the pinned name takes at most about half the width, so
+     figures always show beside it; long names end in an ellipsis. */
+  @media (max-width: 639px) {
+    .pin tbody th[scope="row"],
+    .pin thead th[data-pin] {
+      max-width: 52vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) transparent;
+  }
+  /* Scrolling panels show their bar only while the pointer is over them, as
+     on a phone; touch screens draw their own overlay bars anyway. */
+  @media (hover: hover) {
+    .overflow-x-auto,
+    .overflow-auto {
+      scrollbar-color: transparent transparent;
+      transition: scrollbar-color 0.2s ease;
+    }
+    .overflow-x-auto:hover,
+    .overflow-auto:hover {
+      scrollbar-color: color-mix(in oklab, var(--muted-foreground) 50%, transparent) transparent;
+    }
+  }
+  /* Data tables: headers and short values stay on one line, and rows breathe. */
+  main table thead th {
+    white-space: nowrap;
+  }
+  main table tbody td,
+  main table tbody th {
+    line-height: 1.45;
+  }
+  main table td .text-xs {
+    white-space: nowrap;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/* Unlayered, so it outranks the text-sm and text-xs utilities: data tables
+   read at 15px, with their headers and small notes at 12.5px. */
+main table.text-sm {
+  font-size: 0.9375rem;
+}
+main table .text-xs,
+main table thead tr {
+  font-size: 0.78125rem;
+}

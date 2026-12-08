@@ -1,0 +1,74 @@
+name: Refresh snapshot
+
+# Every 30 minutes: pull a fresh snapshot from Roblox's public APIs, validate
+# it, then record it in the Neon database. The site reads from Neon, so
+# nothing is committed back to the repository. Each runner gets a fresh public
+# IP, so per-IP rate-limit lockouts (the failure mode we hit locally) do not
+# apply here. validate-snapshot gates the write: broken data fails the run
+# instead of reaching the database.
+
+on:
+  schedule:
+    # GitHub Actions cron is best-effort; expect a few minutes of jitter.
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+# If a previous run is still going, let it finish but don't queue more than one
+# pending run on top of it.
+concurrency:
+  group: refresh-snapshot
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # Polling every known game takes a few minutes at our 2 requests a second.
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Reads the list of known games from the database, then polls them all
+      # alongside the discovery lists.
+      - name: Refresh snapshot
+        run: pnpm refresh-data
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+
+      - name: Validate snapshot
+        run: pnpm validate-snapshot
+
+      - name: Record in database
+        run: pnpm db:ingest
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+
+      # New players from each game's Welcome badge. An extra: a failure here
+      # leaves the snapshot already recorded above untouched.
+      - name: Read Welcome badges
+        run: pnpm refresh-badges
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+
+      # Game passes and their prices, once a day per game. Also an extra.
+      - name: Read game passes
+        run: pnpm refresh-passes
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
