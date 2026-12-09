@@ -56,6 +56,12 @@ jobs:
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
 
+      # Clears the site's hourly caches so every page shows this snapshot now.
+      - name: Refresh site caches
+        run: curl -fsS -X POST https://pulse.shipfox.me/api/revalidate
+        continue-on-error: true
+        timeout-minutes: 2
+
       # New players from each game's Welcome badge. An extra: a failure here
       # leaves the snapshot already recorded above untouched.
       - name: Read Welcome badges

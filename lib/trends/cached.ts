@@ -15,6 +15,9 @@ import { getPassPricing, type PassPricing } from "./passes";
 import { applyFilters, packRows, unpackRows, screenRows, sqlFilters, type ScreenerFilters, type PackedRows, type ScreenerResult, type ScreenerSqlFilters } from "./screener";
 import { cadenceLives, getHitLives, type HitLife, type LifeSummary } from "./lifespan";
 
+// Every cache below holds data derived from the snapshots; a new refresh clears them all.
+export const DATA_TAG = "pulse-data";
+
 // Shared across every game page and refreshed at most hourly, so opening a
 // game for the first time doesn't recompute every game's week.
 export const getCachedWeekAggregates = unstable_cache(
@@ -23,7 +26,7 @@ export const getCachedWeekAggregates = unstable_cache(
     return db ? loadWeekAggregates(db, day) : [];
   },
   ["week-aggregates-v1"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: [DATA_TAG] },
 );
 
 // Every active game with its stage, shared by the home page and the seven
@@ -34,7 +37,7 @@ export const getCachedActiveGames = unstable_cache(
     return db ? getActiveGames(db) : null;
   },
   ["active-games-v1"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: [DATA_TAG] },
 );
 
 // Weekly genre shares and market concentration over the whole history.
@@ -44,7 +47,7 @@ export const getCachedGenreTrends = unstable_cache(
     return db ? getGenreTrends(db) : null;
   },
   ["genre-trends-v4"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: [DATA_TAG] },
 );
 
 // Every hit's fall from its best week, for the lifespan benchmarks.
@@ -54,7 +57,7 @@ export const getCachedHitLives = unstable_cache(
     return db ? getHitLives(db) : [];
   },
   ["hit-lives-v2"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: [DATA_TAG] },
 );
 // Hits grouped by how often they published before their best week.
 export const getCachedCadence = unstable_cache(
@@ -63,7 +66,7 @@ export const getCachedCadence = unstable_cache(
     return db ? cadenceLives(db, await getHitLives(db)) : [];
   },
   ["cadence-v2"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: [DATA_TAG] },
 );
 
 // The latest Top Earning list as [universeId, rank, effective rank] rows, for
@@ -80,7 +83,7 @@ export const getCachedEarningRanks = unstable_cache(
     return rows.map((r) => [r.id, r.rank, r.eff_rank]);
   },
   ["earning-ranks-v2"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: [DATA_TAG] },
 );
 
 // The Top Earning list with modelled revenue, for the Revenue page.
@@ -90,7 +93,7 @@ export const getCachedRevenuePage = unstable_cache(
     return db ? getRevenuePage(db) : null;
   },
   ["revenue-page-v2"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: [DATA_TAG] },
 );
 
 // Game pass prices by subgenre, for the Game passes page and game pages.
@@ -100,7 +103,7 @@ export const getCachedPassPricing = unstable_cache(
     return db ? getPassPricing(db) : null;
   },
   ["pass-pricing-v1"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: [DATA_TAG] },
 );
 
 // Tracked and lifetime revenue for every game in the Top Earning list.
@@ -112,7 +115,7 @@ export const getCachedListedTotals = unstable_cache(
     return revenue ? getGameTotals(db, revenue.games.map((g) => g.universeId), revenue.games) : [];
   },
   ["listed-totals-v1"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: [DATA_TAG] },
 );
 
 // Every studio with a tracked game, ranked by modelled revenue.
@@ -124,7 +127,7 @@ export const getCachedStudios = unstable_cache(
     return getStudios(db, revenue?.games ?? []);
   },
   ["studios-v1"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: [DATA_TAG] },
 );
 
 // Update impact across every game since May: a heavy query, refreshed hourly.
@@ -134,7 +137,7 @@ export const getCachedUpdateImpact = unstable_cache(
     return db ? getUpdateImpact(db) : null;
   },
   ["update-impact-v3"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: [DATA_TAG] },
 );
 
 // Launch percentile curves, per genre: a heavy query over every launch since
@@ -145,7 +148,7 @@ export const getCachedLaunchCurves = unstable_cache(
     return db ? getLaunchCurves(db, genre) : null;
   },
   ["launch-curves-v2"],
-  { revalidate: 3 * 3600 },
+  { revalidate: 3 * 3600, tags: [DATA_TAG] },
 );
 
 // Name patterns and genre signals for the Ideas page, per genre, hourly.
@@ -155,7 +158,7 @@ export const getCachedIdeas = unstable_cache(
     return db ? getIdeas(db, genre) : null;
   },
   ["ideas-v5"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: [DATA_TAG] },
 );
 
 // One game for embeds and badges, which can be viewed far more often than
@@ -166,7 +169,7 @@ export const getCachedWidgetGame = unstable_cache(
     return db ? getWidgetGame(db, universeId) : null;
   },
   ["widget-game-v1"],
-  { revalidate: 1800 },
+  { revalidate: 1800, tags: [DATA_TAG] },
 );
 
 // Explore's rows for one set of SQL-side filters. Explore is rendered per
@@ -180,7 +183,7 @@ const getCachedScreenRows = unstable_cache(
     return r && packRows(r);
   },
   ["screen-rows-v2"],
-  { revalidate: 1800 },
+  { revalidate: 1800, tags: [DATA_TAG] },
 );
 
 export async function getCachedScreen(f: ScreenerFilters): Promise<ScreenerResult | null> {
