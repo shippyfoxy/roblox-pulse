@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/widgets";
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
@@ -29,6 +30,10 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  // No title here: link previews then use each page's own title and description.
+  openGraph: { siteName: "Roblox Pulse", type: "website" },
+  twitter: { card: "summary_large_image" },
   title: "Roblox Pulse: what's moving on Roblox",
   description:
     "Player history for every game in Roblox's discovery lists since May 2026. Spot breakouts, see what's fading, and pull the data yourself.",
